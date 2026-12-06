@@ -33,6 +33,10 @@ CALL = (
 
 
 def main() -> None:
+    # Guard the gate before writing: the sealed scorer only accepts
+    # UTF-8 text of 1 to 280 characters that is not only white space.
+    if not 1 <= len(CALL) <= 280 or not CALL.strip():
+        raise SystemExit(f"call is {len(CALL)} characters, outside the 1-280 gate")
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
